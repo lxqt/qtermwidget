@@ -23,6 +23,8 @@
 #ifndef SCREEN_H
 #define SCREEN_H
 
+#include <optional>
+
 // Qt
 #include <QRect>
 #include <QSet>
@@ -440,7 +442,7 @@ public:
      * @param column The column index of the last character in the selection.
      * @param line The line index of the last character in the selection.
      */
-    void setSelectionEnd(const int column, const int line);
+    void setSelectionEnd(const int column, const int line, std::optional<bool> endsAtLineBreak = {});
 
     /**
      * Retrieves the start of the selection or the cursor position if there
@@ -648,7 +650,7 @@ private:
     // copies text from 'startIndex' to 'endIndex' to a stream
     // startIndex and endIndex are positions generated using the loc(x,y) macro
     void writeToStream(TerminalCharacterDecoder* decoder, int startIndex,
-                       int endIndex, bool preserveLineBreaks = true) const;
+                       int endIndex, bool preserveLineBreaks = true, std::optional<bool> endsAtLineBreak = {}) const;
     // copies 'count' lines from the screen buffer into 'dest',
     // starting from 'startLine', where 0 is the first line in the screen buffer
     void copyFromScreen(Character* dest, int startLine, int count, int cols) const;
@@ -703,6 +705,7 @@ private:
     int selTopLeft;    // TopLeft Location.
     int selBottomRight;    // Bottom Right Location.
     bool blockSelectionMode;  // Column selection mode
+    std::optional<bool> selectionEndsAtLineBreak;
 
     // effective colors and rendition ------------
     CharacterColor effectiveForeground; // These are derived from
