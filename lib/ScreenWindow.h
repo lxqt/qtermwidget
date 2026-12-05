@@ -20,6 +20,8 @@
 #ifndef SCREENWINDOW_H
 #define SCREENWINDOW_H
 
+#include <optional>
+
 // Qt
 #include <QObject>
 #include <QPoint>
@@ -135,7 +137,7 @@ public:
      * Sets the end of the selection to the given @p line and @p column within
      * the window.
      */
-    void setSelectionEnd( int column , int line );
+    void setSelectionEnd( int column , int line , std::optional<bool> endsAtLineBreak = {} );
     /**
      * Retrieves the start of the selection within the window.
      */

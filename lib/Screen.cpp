@@ -1307,14 +1307,16 @@ void Screen::setSelectionStart(const int x, const int y, const bool mode)
     selBottomRight = selBegin;
     selTopLeft = selBegin;
     blockSelectionMode = mode;
+    selectionEndsAtLineBreak.reset();
 }
 
-void Screen::setSelectionEnd( const int x, const int y)
+void Screen::setSelectionEnd( const int x, const int y, std::optional<bool> endsAtLineBreak)
 {
     if (selBegin == -1)
         return;
 
     int endPos =  loc(x,y);
+    selectionEndsAtLineBreak = endsAtLineBreak;
 
     if (endPos < selBegin)
     {
@@ -1380,12 +1382,12 @@ void Screen::writeSelectionToStream(TerminalCharacterDecoder* decoder ,
 {
     if (!isSelectionValid())
         return;
-    writeToStream(decoder,selTopLeft,selBottomRight,preserveLineBreaks);
+    writeToStream(decoder,selTopLeft,selBottomRight,preserveLineBreaks,selectionEndsAtLineBreak);
 }
 
 void Screen::writeToStream(TerminalCharacterDecoder* decoder,
         int startIndex, int endIndex,
-        bool preserveLineBreaks) const
+        bool preserveLineBreaks, std::optional<bool> endsAtLineBreak) const
 {
     int top = startIndex / columns;
     int left = startIndex % columns;
@@ -1403,7 +1405,7 @@ void Screen::writeToStream(TerminalCharacterDecoder* decoder,
         int count = -1;
         if ( y == bottom || blockSelectionMode ) count = right - start + 1;
 
-        const bool appendNewLine = ( y != bottom );
+        const bool appendNewLine = ( y != bottom || endsAtLineBreak.value_or(false) );
         int copied = copyLineToStream( y,
                 start,
                 count,
@@ -1417,7 +1419,7 @@ void Screen::writeToStream(TerminalCharacterDecoder* decoder,
         //
         // this makes it possible to 'select' a trailing new line character after
         // the text on a line.
-        if ( y == bottom &&
+        if ( !endsAtLineBreak.has_value() && y == bottom &&
                 copied < count    )
         {
             Character newLineChar('\n');

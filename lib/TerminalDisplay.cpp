@@ -2605,7 +2605,12 @@ void TerminalDisplay::extendSelection( const QPoint& position )
   }
   else
   {
-     _screenWindow->setSelectionEnd( here.x()+offset , here.y() );
+     // Keep the exclusive mouse endpoint: column zero of the next row and
+     // the right edge of this row otherwise map to the same inclusive cell.
+     std::optional<bool> endsAtLineBreak;
+     if (!_wordSelectionMode && !_lineSelectionMode)
+         endsAtLineBreak = (offset == -1 ? here : ohere).x() == 0;
+     _screenWindow->setSelectionEnd( here.x()+offset , here.y(), endsAtLineBreak );
   }
 }
 
