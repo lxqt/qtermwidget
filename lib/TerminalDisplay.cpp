@@ -3701,7 +3701,9 @@ void TerminalDisplay::dropEvent(QDropEvent* event)
     }
   }
 
-  emit sendStringToEmu(dropText.toLocal8Bit().constData());
+  bracketText(dropText);
+  const QByteArray bytes = dropText.toLocal8Bit();
+  emit sendStringToEmu(bytes.constData(), bytes.size());
 }
 
 void TerminalDisplay::doDrag()
