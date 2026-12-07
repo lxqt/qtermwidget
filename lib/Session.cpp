@@ -207,8 +207,7 @@ void Session::addView(TerminalDisplay * widget)
                  &Emulation::sendKeyEvent);
         connect( widget , SIGNAL(mouseSignal(int,int,int,int)) , _emulation ,
                  SLOT(sendMouseEvent(int,int,int,int)) );
-        connect( widget , SIGNAL(sendStringToEmu(const char *)) , _emulation ,
-                 SLOT(sendString(const char *)) );
+        connect(widget, &TerminalDisplay::sendStringToEmu, _emulation, &Emulation::sendString);
 
         // allow emulation to notify view when the foreground process
         // indicates whether or not it is interested in mouse signals
