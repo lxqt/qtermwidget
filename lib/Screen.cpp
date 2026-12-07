@@ -1450,8 +1450,7 @@ int Screen::copyLineToStream(int line ,
     {
         const int lineLength = history->getLineLen(line);
 
-        // ensure that start position is before end of line
-        start = qMin(start,qMax(0,lineLength-1));
+        start = qMin(start, lineLength);
 
         // retrieve line from history buffer.  It is assumed
         // that the history buffer does not store trailing white space
