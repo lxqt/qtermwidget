@@ -1042,7 +1042,7 @@ void Session::postColor(int forWhat)
         s = QLatin1String("\033]%1;rgba:%2/%3/%4/%5\a").arg(QString::number(forWhat)).arg(to16bpc(c.red())).arg(to16bpc(c.green())).arg(to16bpc(c.blue())).arg(to16bpc(c.alpha()));
     else
         s = QLatin1String("\033]%1;rgb:%2/%3/%4\a").arg(QString::number(forWhat)).arg(to16bpc(c.red())).arg(to16bpc(c.green())).arg(to16bpc(c.blue()));
-    sendText(s);
+    _emulation->sendString(qPrintable(s));
 }
 
 void Session::setColor(int forWhat, QString color)
