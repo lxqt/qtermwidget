@@ -1259,6 +1259,7 @@ void TerminalDisplay::updateImage()
       // where characters exceed their cell width.
       if (dirtyMask[x])
       {
+        updateLine = true;
         wchar_t c = newLine[x+0].character;
         if ( !c )
             continue;
@@ -1307,8 +1308,6 @@ void TerminalDisplay::updateImage()
            _fixedFont = false;
         if (doubleWidth)
            _fixedFont = false;
-
-        updateLine = true;
 
         _fixedFont = saveFixedFont;
         x += len - 1;
