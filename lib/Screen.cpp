@@ -468,8 +468,6 @@ void Screen::copyFromHistory(Character* dest, int startLine, int count, int cols
         history->getCells(line,0,length,dest + destLineOffset);
 
         int column = length;
-        if (column == 0 && cols > 0)
-            dest[destLineOffset+column++] = defaultChar;
         for (; column < cols; column++)
             dest[destLineOffset+column] = nullChar;
 
@@ -495,14 +493,13 @@ void Screen::copyFromScreen(Character* dest , int startLine , int count, int col
     {
         int srcLineStartIndex  = line*cols;
         int destLineStartIndex = (line-startLine)*cols;
-        Character *pad = (lineProperties[line] & LINE_WRAPPED) ? &nullChar : &defaultChar;
 
         for (int column = 0; column < cols; column++)
         {
             int srcIndex = srcLineStartIndex + column;
             int destIndex = destLineStartIndex + column;
 
-            dest[destIndex] = screenLines[srcIndex/cols].value(srcIndex%cols,*pad);
+            dest[destIndex] = screenLines[srcIndex/cols].value(srcIndex%cols,nullChar);
 
             // invert selected text
             if (selBegin != -1 && isSelected(column,line + history->getLines()))
