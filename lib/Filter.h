@@ -160,13 +160,13 @@ public:
     //void addLine(const QString& string);
 
     /** Returns the hotspot which covers the given @p line and @p column, or 0 if no hotspot covers that area */
-    HotSpot* hotSpotAt(int line , int column) const;
+    Filter::HotSpot* hotSpotAt(int line , int column) const;
 
     /** Returns the list of hotspots identified by the filter */
-    QList<HotSpot*> hotSpots() const;
+    QList<Filter::HotSpot*> hotSpots() const;
 
     /** Returns the list of hotspots identified by the filter which occur on a given line */
-    QList<HotSpot*> hotSpotsAtLine(int line) const;
+    QList<Filter::HotSpot*> hotSpotsAtLine(int line) const;
 
     /**
      * TODO: Document me
@@ -175,7 +175,7 @@ public:
 
 protected:
     /** Adds a new hotspot to the list */
-    void addHotSpot(HotSpot*);
+    void addHotSpot(Filter::HotSpot*);
     /** Returns the internal buffer */
     const QString* buffer();
     /** Converts a character position within buffer() to a line and column */
@@ -380,7 +380,7 @@ private:
     bool _enabled = true;
     // Kept across reset()/process() so Open/Copy actions are not destroyed on refresh
     // (same approach as UrlFilter).
-    QList<HotSpot*> _oldHotspotList;
+    QList<HyperlinkFilter::HotSpot*> _oldHotspotList;
 };
 
 class QTERMWIDGET_NO_EXPORT FilterObject : public QObject
@@ -412,8 +412,7 @@ signals:
  *
  * The hotSpotAt() method will return the first hotspot which covers a given position.
  *
- * The hotSpots() and hotSpotsAtLine() method return all of the hotspots in the text and on
- * a given line respectively.
+ * The hotSpots() method returns all of the hotspots in the text.
  */
 class QTERMWIDGET_EXPORT FilterChain : protected QList<Filter*>
 {
@@ -449,9 +448,6 @@ public:
     Filter::HotSpot* hotSpotAt(int line , int column) const;
     /** Returns a list of all the hotspots in all the chain's filters */
     QList<Filter::HotSpot*> hotSpots() const;
-    /** Returns a list of all hotspots at the given line in all the chain's filters */
-    QList<Filter::HotSpot> hotSpotsAtLine(int line) const;
-
 };
 
 /** A filter chain which processes character images from terminal displays */
