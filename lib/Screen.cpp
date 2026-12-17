@@ -361,13 +361,13 @@ void Screen::resizeImage(int new_lines, int new_columns)
     // create new screen lines and copy from old to new
 
     ImageLine* newScreenLines = new ImageLine[new_lines+1];
-    for (int i=0; i < qMin(lines,new_lines+1) ;i++)
+    for (int i=0; i < qMin(lines,new_lines+1); i++)
         newScreenLines[i]=screenLines[i];
-    for (int i=lines;(i > 0) && (i<new_lines+1);i++)
+    for (int i=lines;(i > 0) && (i<new_lines+1); i++)
         newScreenLines[i].resize( new_columns );
 
     lineProperties.resize(new_lines+1);
-    for (int i=lines;(i > 0) && (i<new_lines+1);i++)
+    for (int i=lines;(i > 0) && (i<new_lines+1); i++)
         lineProperties[i] = LINE_DEFAULT;
 
     clearSelection();
@@ -489,7 +489,7 @@ void Screen::copyFromScreen(Character* dest , int startLine , int count, int col
 {
     Q_ASSERT( startLine >= 0 && count > 0 && startLine + count <= lines );
 
-    for (int line = startLine; line < (startLine+count) ; line++)
+    for (int line = startLine; line < (startLine+count); line++)
     {
         int srcLineStartIndex  = line*cols;
         int destLineStartIndex = (line-startLine)*cols;

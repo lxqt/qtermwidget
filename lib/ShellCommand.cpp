@@ -38,7 +38,7 @@ ShellCommand::ShellCommand(const QString & fullCommand)
 
     QString builder;
 
-    for ( int i = 0 ; i < fullCommand.size() ; i++ ) {
+    for ( int i = 0; i < fullCommand.size(); i++ ) {
         QChar ch = fullCommand[i];
 
         const bool isLastChar = ( i == fullCommand.size() - 1 );

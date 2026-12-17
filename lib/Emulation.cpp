@@ -371,7 +371,7 @@ QSize Emulation::imageSize() const
 uint ExtendedCharTable::extendedCharHash(uint* unicodePoints , ushort length) const
 {
     uint hash = 0;
-    for ( ushort i = 0 ; i < length ; i++ )
+    for ( ushort i = 0; i < length; i++ )
     {
         hash = 31*hash + unicodePoints[i];
     }
@@ -387,7 +387,7 @@ bool ExtendedCharTable::extendedCharMatch(uint hash , uint* unicodePoints , usho
        return false;
     // if the lengths match, each character must be checked.  the stored buffer starts at
     // entry[1]
-    for ( int i = 0 ; i < length ; i++ )
+    for ( int i = 0; i < length; i++ )
     {
         if ( entry[i+1] != unicodePoints[i] )
            return false;
@@ -460,7 +460,7 @@ uint ExtendedCharTable::createExtendedChar(uint* unicodePoints , ushort length)
      // return that index
     uint* buffer = new uint[length+1];
     buffer[0] = length;
-    for ( int i = 0 ; i < length ; i++ )
+    for ( int i = 0; i < length; i++ )
        buffer[i+1] = unicodePoints[i];
 
     extendedCharTable.insert(hash,buffer);

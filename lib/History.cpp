@@ -385,7 +385,7 @@ void HistoryScrollBuffer::setMaxNbLines(unsigned int lineCount)
     HistoryLine* oldBuffer = _historyBuffer;
     HistoryLine* newBuffer = new HistoryLine[lineCount];
 
-    for ( int i = 0 ; i < qMin(_usedLines,static_cast<int>(lineCount)) ; i++ )
+    for ( int i = 0; i < qMin(_usedLines,static_cast<int>(lineCount)); i++ )
     {
         newBuffer[i] = oldBuffer[bufferIndex(i)];
     }
@@ -651,7 +651,7 @@ CompactHistoryLine::CompactHistoryLine ( const TextLine& line, CompactHistoryBlo
         c=line[k];
         formatArray[j].setFormat(c);
         formatArray[j].startPos=k;
-        //kDebug() << "format entry " << j << " at pos " << formatArray[j].startPos << " " << &(formatArray[j].startPos) ;
+        //kDebug() << "format entry " << j << " at pos " << formatArray[j].startPos << " " << &(formatArray[j].startPos);
         j++;
       }
       k++;

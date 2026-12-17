@@ -99,7 +99,7 @@ void PlainTextDecoder::decodeLine(const Character* const characters, int count, 
     // line
     if ( !_includeTrailingWhitespace )
     {
-        for (int i = count-1 ; i >= 0 ; i--)
+        for (int i = count-1; i >= 0; i--)
         {
             if (!characters[i].isSpace())
                 break;

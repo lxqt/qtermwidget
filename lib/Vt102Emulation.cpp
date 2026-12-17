@@ -1052,7 +1052,7 @@ void Vt102Emulation::reportSecondaryAttributes()
 {
   // Secondary device attribute response (Request was: ^[[>0c or ^[[>c)
   if (getMode(MODE_Ansi))
-    sendString("\033[>0;115;0c"); // Why 115?  ;)
+    sendString("\033[>0;115;0c"); // Why 115? ;)
   else
     sendString("\033/Z");         // FIXME I don't think VT52 knows about it but kept for
                                   // konsoles backward compatibility.

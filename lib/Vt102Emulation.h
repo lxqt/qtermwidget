@@ -60,7 +60,7 @@ struct CharCodes
   char charset[4]; //
   int  cu_cs;      // actual charset.
   bool graphic;    // Some VT100 tricks
-  bool pound  ;    // Some VT100 tricks
+  bool pound;      // Some VT100 tricks
   bool sa_graphic; // saved graphic
   bool sa_pound;   // saved pound
 };
@@ -138,7 +138,7 @@ private:
   /** Clear current OSC-8 hyperlink pen state on both screens. */
   void clearHyperlinkPens();
   // Large enough for OSC-8 URIs and long window titles
-  #define MAX_TOKEN_LENGTH 4096
+#define MAX_TOKEN_LENGTH 4096
   void addToCurrentToken(wchar_t cc);
   wchar_t tokenBuffer[MAX_TOKEN_LENGTH]; //FIXME: overflow?
   int tokenBufferPos;

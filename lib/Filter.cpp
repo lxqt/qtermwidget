@@ -203,7 +203,7 @@ void TerminalImageFilterChain::setImage(const Character* const image , int lines
     QTextStream lineStream(_buffer);
     decoder.begin(&lineStream);
 
-    for (int i=0 ; i < lines ; i++)
+    for (int i=0; i < lines; i++)
     {
         _linePositions->append(_buffer->length());
         decoder.decodeLine(image + i*columns,columns,LINE_DEFAULT);
@@ -261,7 +261,7 @@ void Filter::getLineColumn(int position , int& startLine , int& startColumn)
     Q_ASSERT( _buffer );
 
 
-    for (int i = 0 ; i < _linePositions->count() ; i++)
+    for (int i = 0; i < _linePositions->count(); i++)
     {
         int nextLine = 0;
 
@@ -297,7 +297,7 @@ void Filter::addHotSpot(HotSpot* spot)
 {
     _hotspotList << spot;
 
-    for (int line = spot->startLine() ; line <= spot->endLine() ; line++)
+    for (int line = spot->startLine(); line <= spot->endLine(); line++)
     {
         _hotspots.insert(line,spot);
     }

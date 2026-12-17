@@ -385,7 +385,7 @@ bool KeyboardTranslatorReader::decodeSequence(const QString& text,
     KeyboardTranslator::States tempFlags = flags;
     KeyboardTranslator::States tempFlagMask = flagMask;
 
-    for ( int i = 0 ; i < text.size() ; i++ )
+    for ( int i = 0; i < text.size(); i++ )
     {
         const QChar& ch = text[i];
         bool isFirstLetter = i == 0;
@@ -689,7 +689,7 @@ QByteArray KeyboardTranslator::Entry::escapedText(bool expandWildCards,Qt::Keybo
 {
     QByteArray result(text(expandWildCards,modifiers));
 
-    for ( int i = 0 ; i < result.size() ; i++ )
+    for ( int i = 0; i < result.size(); i++ )
     {
         char ch = result[i];
         char replacement = 0;
@@ -728,7 +728,7 @@ QByteArray KeyboardTranslator::Entry::unescape(const QByteArray& input) const
 {
     QByteArray result(input);
 
-    for ( int i = 0 ; i < result.size()-1 ; i++ )
+    for ( int i = 0; i < result.size()-1; i++ )
     {
 
         char ch = result[i];
@@ -741,9 +741,9 @@ QByteArray KeyboardTranslator::Entry::unescape(const QByteArray& input) const
            switch ( result[i+1] )
            {
               case 'E' : replacement[0] = 27; break;
-              case 'b' : replacement[0] = 8 ; break;
+              case 'b' : replacement[0] = 8;  break;
               case 'f' : replacement[0] = 12; break;
-              case 't' : replacement[0] = 9 ; break;
+              case 't' : replacement[0] = 9;  break;
               case 'r' : replacement[0] = 13; break;
               case 'n' : replacement[0] = 10; break;
               case 'x' :
@@ -804,9 +804,9 @@ void KeyboardTranslator::Entry::insertState( QString& item , int state ) const
         return;
 
     if ( state & _state )
-        item += QLatin1Char('+') ;
+        item += QLatin1Char('+');
     else
-        item += QLatin1Char('-') ;
+        item += QLatin1Char('-');
 
     if ( state == KeyboardTranslator::AlternateScreenState )
         item += QLatin1String("AppScreen");

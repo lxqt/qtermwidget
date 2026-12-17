@@ -314,7 +314,7 @@ public:
   virtual void* allocate(size_t length);
   virtual bool contains(void *addr) {return addr>=blockStart && addr<(blockStart+blockLength);}
   virtual void deallocate();
-  virtual bool isInUse(){ return allocCount!=0; } ;
+  virtual bool isInUse(){ return allocCount!=0; };
 
 private:
   size_t blockLength;
@@ -344,10 +344,10 @@ public:
 
   // custom new operator to allocate memory from custom pool instead of heap
   static void *operator new( size_t size, CompactHistoryBlockList& blockList);
-  static void operator delete( void *) { /* do nothing, deallocation from pool is done in destructor*/ } ;
+  static void operator delete( void *) { /* do nothing, deallocation from pool is done in destructor*/ };
 
-  virtual void getCharacters(Character* array, int length, int startColumn) ;
-  virtual void getCharacter(int index, Character &r) ;
+  virtual void getCharacters(Character* array, int length, int startColumn);
+  virtual void getCharacter(int index, Character &r);
   virtual bool isWrapped() const {return wrapped;};
   virtual void setWrapped(bool isWrapped) { wrapped=isWrapped;};
   virtual unsigned int getLength() const {return length;};

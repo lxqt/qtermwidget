@@ -138,13 +138,13 @@ ColorScheme::ColorScheme(const ColorScheme& other)
 
     if ( other._table != nullptr )
     {
-        for ( int i = 0 ; i < TABLE_COLORS ; i++ )
+        for ( int i = 0; i < TABLE_COLORS; i++ )
             setColorTableEntry(i,other._table[i]);
     }
 
     if ( other._randomTable != nullptr )
     {
-        for ( int i = 0 ; i < TABLE_COLORS ; i++ )
+        for ( int i = 0; i < TABLE_COLORS; i++ )
         {
             const RandomizationRange& range = other._randomTable[i];
             setRandomizationRange(i,range.hue,range.saturation,range.value);
@@ -206,7 +206,7 @@ ColorEntry ColorScheme::colorEntry(int index) const
 }
 void ColorScheme::getColorTable(ColorEntry* table) const
 {
-    for ( int i = 0 ; i < TABLE_COLORS ; i++ )
+    for ( int i = 0; i < TABLE_COLORS; i++ )
         table[i] = colorEntry(i);
 }
 bool ColorScheme::randomizedBackgroundColor() const
@@ -277,7 +277,7 @@ void ColorScheme::read(const QString & fileName)
     _opacity = s.value(QLatin1String("Opacity"),qreal(1.0)).toDouble();
     s.endGroup();
 
-    for (int i=0 ; i < TABLE_COLORS ; i++)
+    for (int i=0; i < TABLE_COLORS; i++)
     {
         readColorEntry(&s, i);
     }
@@ -293,7 +293,7 @@ void ColorScheme::read(KConfig& config)
     _description = tr(description.toUtf8());
     _opacity = configGroup.readEntry("Opacity",qreal(1.0));
 
-    for (int i=0 ; i < TABLE_COLORS ; i++)
+    for (int i=0; i < TABLE_COLORS; i++)
     {
         readColorEntry(config,i);
     }
@@ -305,7 +305,7 @@ void ColorScheme::write(KConfig& config) const
     configGroup.writeEntry("Description",_description);
     configGroup.writeEntry("Opacity",_opacity);
 
-    for (int i=0 ; i < TABLE_COLORS ; i++)
+    for (int i=0; i < TABLE_COLORS; i++)
     {
         RandomizationRange random = _randomTable != 0 ? _randomTable[i] : RandomizationRange();
         writeColorEntry(config,colorNameForIndex(i),colorTable()[i],random);
@@ -479,7 +479,7 @@ AccessibleColorScheme::AccessibleColorScheme()
         colorScheme.foreground( colorScheme.NeutralText )
     };
 
-    for ( int i = 0 ; i < TABLE_COLORS ; i++ )
+    for ( int i = 0; i < TABLE_COLORS; i++ )
     {
         ColorEntry entry;
         entry.color = colors[ i % ColorRoleCount ].color();

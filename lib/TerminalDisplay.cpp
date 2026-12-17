@@ -749,7 +749,7 @@ void TerminalDisplay::drawLineCharString(    QPainter& painter, int x, int y, co
             painter.setPen( boldPen );
         }
 
-        for (size_t i=0 ; i < str.length(); i++)
+        for (size_t i=0; i < str.length(); i++)
         {
             uint8_t code = static_cast<uint8_t>(str[i] & 0xffU);
             if (LineChars[code])
@@ -1142,7 +1142,7 @@ QRegion TerminalDisplay::hotSpotRegion() const
             r.setRight(_columns);
             r.setBottom(hotSpot->startLine());
             region |= imageToWidget(r);;
-            for ( int line = hotSpot->startLine()+1 ; line < hotSpot->endLine() ; line++ ) {
+            for ( int line = hotSpot->startLine()+1; line < hotSpot->endLine(); line++ ) {
                 r.setLeft(0);
                 r.setTop(line);
                 r.setRight(_columns);
@@ -1238,7 +1238,7 @@ void TerminalDisplay::updateImage()
     // its cell boundaries
     memset(dirtyMask, 0, columnsToUpdate+2);
 
-    for( x = 0 ; x < columnsToUpdate ; ++x)
+    for( x = 0; x < columnsToUpdate; ++x)
     {
         if ( newLine[x] != currentLine[x] )
         {
@@ -1699,7 +1699,7 @@ void TerminalDisplay::paintFilters(QPainter& painter)
                              _columns*_fontWidth - 1 + leftMargin,
                              (spot->startLine()+1)*_fontHeight - 1 + _topBaseMargin );
                 region |= r;
-                for ( int line = spot->startLine()+1 ; line < spot->endLine() ; line++ ) {
+                for ( int line = spot->startLine()+1; line < spot->endLine(); line++ ) {
                     r.setCoords( 0*_fontWidth + 1 + leftMargin,
                                  line*_fontHeight + 1 + _topBaseMargin,
                                  _columns*_fontWidth - 1 + leftMargin,
@@ -1714,7 +1714,7 @@ void TerminalDisplay::paintFilters(QPainter& painter)
             }
         }
 
-        for ( int line = spot->startLine() ; line <= spot->endLine() ; line++ )
+        for ( int line = spot->startLine(); line <= spot->endLine(); line++ )
         {
             int startColumn = 0;
             int endColumn = _columns-1; // TODO use number of _columns which are actually
@@ -1852,7 +1852,7 @@ void TerminalDisplay::drawContents(QPainter &paint, const QRect &rect)
             Q_ASSERT(extendedCharLength > 1);
             bufferSize += extendedCharLength - 1;
             unistr.resize(bufferSize);
-            for ( int index = 0 ; index < extendedCharLength ; index++ )
+            for ( int index = 0; index < extendedCharLength; index++ )
             {
                 Q_ASSERT( p < bufferSize );
                 unistr[p++] = chars[index];
@@ -1905,7 +1905,7 @@ void TerminalDisplay::drawContents(QPainter &paint, const QRect &rect)
               Q_ASSERT(extendedCharLength > 1);
               bufferSize += extendedCharLength - 1;
               unistr.resize(bufferSize);
-              for ( int index = 0 ; index < extendedCharLength ; index++ )
+              for ( int index = 0; index < extendedCharLength; index++ )
               {
                 Q_ASSERT( p < bufferSize );
                 unistr[p++] = chars[index];
@@ -2340,7 +2340,7 @@ void TerminalDisplay::mouseMoveEvent(QMouseEvent* ev)
                      _columns*_fontWidth - 1 + leftMargin,
                      (spot->startLine()+1)*_fontHeight + _topBaseMargin );
         _mouseOverHotspotArea |= r;
-        for ( int line = spot->startLine()+1 ; line < spot->endLine() ; line++ ) {
+        for ( int line = spot->startLine()+1; line < spot->endLine(); line++ ) {
             r.setCoords( 0*_fontWidth + leftMargin,
                          line*_fontHeight + _topBaseMargin,
                          _columns*_fontWidth + leftMargin,
@@ -3659,7 +3659,7 @@ void TerminalDisplay::dropEvent(QDropEvent* event)
   if (!urls.isEmpty())
   {
     // TODO/FIXME: escape or quote pasted things if necessary...
-    for ( int i = 0 ; i < urls.count() ; i++ )
+    for ( int i = 0; i < urls.count(); i++ )
     {
         //KUrl url = KIO::NetAccess::mostLocalUrl( urls[i] , 0 );
         QUrl url = urls[i];
