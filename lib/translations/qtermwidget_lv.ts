@@ -33,7 +33,7 @@
         <source>
 Do you want to save the scrollback buffer?</source>
         <translation>
-Vai vēlaties saglabāt ritināšanas buferi?</translation>
+Vai vēlaties saglabāt ritināšanas atmiņu?</translation>
     </message>
     <message>
         <location filename="../Session.cpp" line="711"/>
